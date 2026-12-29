@@ -1,0 +1,59 @@
+/* Czarna, lakierowana maszyna w dębowej skrzynce na biurku w kolorze wojskowego sukna. */
+:root{--felt:#aab39a;--ink:#1b1e19;--black:#191b18;--panel:#262924;--line:#4b5047;--cream:#ece5cd;--lamp:#ffd25e;--red:#c23a22;--oak:#8b5a2f;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--felt);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed",sans-serif}
+header{display:flex;align-items:baseline;gap:32px;max-width:1320px;margin:0 auto;padding:18px 24px 14px}
+h1{font-size:38px;line-height:1;margin:0;font-weight:700}h2{font-size:22px;line-height:1.2;margin:0;font-weight:700}h3{font-size:24px;margin:18px 0 6px}
+nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none;font-size:19px;padding:4px 0;border-bottom:3px solid transparent}nav a:hover{border-color:#6e775f}nav a[aria-current]{border-color:var(--red);font-weight:700}
+main{max-width:1320px;margin:0 auto;padding:0 24px 40px}body[data-view=maszyna] #m2,body[data-view=lamanie] #m1{display:none}
+button,select,input,textarea{font:600 16px/1.2 "Barlow Semi Condensed",sans-serif;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--ink);background:none;border-radius:5px;padding:9px 14px}button:hover:not(:disabled){background:rgb(27 30 25/.1)}button.main{background:var(--ink);color:var(--cream)}button.main:hover:not(:disabled){background:#3a3f36}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+#m1{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:28px;align-items:start}
+.case{background:var(--black);color:var(--cream);border:14px solid var(--oak);border-radius:10px;padding:18px;box-shadow:0 0 0 2px #5e3b1c,0 14px 26px rgb(40 45 30/.35)}
+.case :focus-visible{outline-color:var(--lamp)}
+.case button{border-color:var(--line)}.case button:hover:not(:disabled){background:#3a3f36}
+.case select{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:4px;padding:5px 4px}
+.top{display:flex;gap:18px;justify-content:space-between}
+#rotors{display:flex;gap:10px}.rotor{display:grid;gap:5px;width:84px}.rotor>button{padding:3px;font-size:13px;background:var(--panel)}
+.rotor label,.side label{display:grid;font-size:14px;gap:2px;color:#c4c0ac}.rotor select{width:100%}
+.win{background:var(--cream);color:var(--ink);border-radius:4px;text-align:center;box-shadow:inset 0 9px 10px -6px rgb(0 0 0/.55),inset 0 -9px 10px -6px rgb(0 0 0/.55);line-height:1;padding:4px 0}
+.win i{display:block;font-style:normal;font-size:16px;opacity:.45}.win b{display:block;font-size:36px;font-weight:700;padding:2px 0}
+.side{display:grid;gap:9px;align-content:start;width:180px}.side button{padding:8px;font-size:15px}
+#lamps,#keys,#sockets{display:grid;gap:7px}#lamps>div,#keys>div,#sockets>div{display:flex;justify-content:center;gap:9px}
+#lamps{margin:20px 0 16px;padding:12px 0;background:#0f100e;border-radius:6px}
+#lamps span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:600;background:#2b2e28;color:#8b8a78;transition:background .12s}
+#lamps span.on{background:var(--lamp);color:#241c05;box-shadow:0 0 20px 6px rgb(255 205 80/.55);transition:none}
+#keys button{width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;background:#0f100e;border:3px solid #b9b7a9;color:var(--cream);touch-action:manipulation}
+#keys button.down{transform:translateY(3px);background:#3a3f36}
+#plugs{position:relative;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.plughead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.plughead button{padding:5px 10px;font-size:15px}
+#sockets button{width:42px;height:56px;padding:0;border:0;display:grid;justify-items:center;align-content:center;gap:4px;border-radius:5px}#sockets b{font-size:15px;line-height:1}
+#sockets i{width:10px;height:10px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #77776a}#sockets .used i{background:var(--c);box-shadow:0 0 0 2px #000}#sockets .half{background:var(--lamp);color:var(--ink)}#sockets .half:hover{background:var(--lamp)}
+#cords{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;overflow:visible;opacity:.92}
+
+.desk{display:grid;gap:22px}
+.tape{background:#f7f0da;padding:12px 18px;font-family:"Courier Prime",monospace;box-shadow:0 2px 5px rgb(40 45 30/.35)}.tape p{margin:0 0 6px;font-size:20px;line-height:1.3;min-height:26px;overflow-wrap:anywhere}.tape small{font:500 14px "Barlow Semi Condensed",sans-serif;color:#66624f}
+figure{margin:0}figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+#path{display:block;width:100%;background:#e9ebdd;border-radius:6px}.block{fill:#d7dbc8;stroke:#8d9580}.wire{fill:none;stroke:#8d9580;stroke-width:.9;opacity:.75}.cap{font-size:14px;font-weight:600}.let{font-size:12.5px;font-weight:600;fill:#555c4c}.let.go,.let.back{font-size:17px;font-weight:700}.let.go{fill:var(--red)}.let.back{fill:#a46a00}
+.sig{fill:none;stroke-width:3.4;stroke-linejoin:round}.sig.go{stroke:var(--red)}.sig.back{stroke:#e09a14}
+.whole{display:grid;gap:10px;justify-items:start}
+textarea,input{width:100%;background:#f2f1e4;border:1.5px solid #6e775f;border-radius:5px;padding:9px 11px;font-size:18px;font-weight:500;resize:vertical}
+.dec{font:400 20px/1.4 "Courier Prime",monospace;overflow-wrap:anywhere;margin:0 0 10px}.tip{margin:0;max-width:62ch}
+
+#m2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;padding-top:12px}
+#m2 p{max-width:64ch}.brief{display:grid;gap:14px;align-content:start}.brief p{margin:0}.brief>label{display:grid;gap:4px}.brief h2{font-size:30px}
+#cipher,#crib{font:400 19px/1.35 "Courier Prime",monospace;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.inline select{padding:8px;background:#f2f1e4;border:1.5px solid #6e775f;border-radius:5px}
+#align{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}#align span{font:400 17px/1.25 "Courier Prime",monospace;width:22px;text-align:center;background:#f2f1e4;border-radius:3px;padding:2px 0}#align b{display:block;color:#6a6f5c;font-weight:400}#align .bad{background:var(--red);color:#fff}#align .bad b{color:#fff}
+#checknote:empty{display:none}#go{font-size:19px;padding:12px 24px}
+.bomb{background:var(--black);color:var(--cream);border-radius:8px;padding:22px 24px;align-self:start;min-height:360px}.bomb button{border-color:var(--cream);margin:0 10px 12px 0}.bomb button:hover{background:#3a3f36}.bomb :focus-visible{outline-color:var(--lamp)}
+#cells{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:16px 0 12px}#cells i{aspect-ratio:1;border-radius:50%;background:#30342d;border:3px solid #4b5047}#cells .busy{border-color:var(--lamp);border-right-color:transparent;animation:spin .5s linear infinite}#cells .done{background:#565c50;border-color:#565c50}#cells .hit{background:var(--lamp);border-color:var(--lamp)}
+@keyframes spin{to{transform:rotate(1turn)}}
+#progress{margin:0;font-variant-numeric:tabular-nums}.bomb .crib{color:var(--lamp)}
+.history{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:0 48px;border-top:1.5px solid #6e775f;padding-top:20px}.history h2{grid-column:1/-1}
+@media(max-width:1000px){#m1,#m2,.history{grid-template-columns:minmax(0,1fr)}.case{max-width:640px;width:100%;margin:0 auto}}
+@media(max-width:620px){header{padding:14px 12px 10px;gap:18px;flex-wrap:wrap}h1{font-size:30px}main{padding:0 10px 30px}.case{border-width:8px;padding:10px}.top{flex-direction:column;gap:12px}.rotor{width:auto;flex:1}.side{width:auto;grid-template-columns:1fr 1fr}.side label{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+#lamps>div,#keys>div,#sockets>div{gap:3px}#lamps span{width:32px;height:32px;font-size:16px}#keys button{width:32px;height:42px;border-radius:17px;border-width:2px}#sockets button{width:32px;height:52px}.bomb{padding:16px 14px}#cells{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
